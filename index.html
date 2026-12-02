@@ -43,6 +43,21 @@ section[id]{scroll-margin-top:84px}
 .mpanel nav a{display:flex;align-items:center;justify-content:space-between;min-height:54px;border-bottom:1px solid #EADFD3;color:#2B211B;text-decoration:none;font-size:19px;font-weight:600}
 .mpanel nav a:active{color:#7D573B}
 @media (max-width:860px){.mnav{display:block}}
+.skip{position:absolute;right:12px;top:-80px;z-index:100;padding:10px 18px;border-radius:10px;background:#2B211B;color:#F8F4EF !important;font-weight:700;text-decoration:none}
+.skip:focus{top:10px}
+:focus-visible{outline:2px solid #8B6244;outline-offset:3px}
+.foot :focus-visible,#how :focus-visible{outline-color:#E9D3BD}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ticker>span{padding:0 46px !important}
+.tk-btn{position:absolute;left:8px;top:50%;transform:translateY(-50%);z-index:2;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(255,255,255,.16)}
+.tk-btn:hover{background:rgba(255,255,255,.28)}
+.tk-btn input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.tk-btn .ic-play{display:none}
+.tk-btn:has(input:checked) .ic-play{display:block}.tk-btn:has(input:checked) .ic-pause{display:none}
+.tk-btn:has(input:focus-visible){outline:2px solid #F8F4EF;outline-offset:2px}
+.ticker:has(.tk-btn input:checked)>span{animation:none;opacity:0;visibility:hidden}
+.ticker:has(.tk-btn input:checked)>span:first-of-type{opacity:1;visibility:visible;transform:none}
+.ticker:hover>span{animation-play-state:paused}
 .sitehead .logo{height:46px;width:auto;display:block}
 @media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr) !important;min-height:0 !important}.heroimg{order:-1;min-height:0 !important;height:auto !important}.heroimg img{position:static !important;inset:auto !important;width:100% !important;height:auto !important;aspect-ratio:4/4.6}.hero-text{padding:36px clamp(20px,5vw,48px) 60px !important}}
 @media (max-width:560px){.sitehead .logo{height:36px}}
@@ -68,7 +83,9 @@ section[id]{scroll-margin-top:84px}
 <body>
 <div dir="rtl" style="font-family:'Assistant',sans-serif;color:#2B211B;background:#F8F4EF;overflow-x:clip">
 
+<a class="skip" href="#main">דלג לתוכן הראשי</a>
 <div class="ticker" role="region" aria-label="עדכונים" style="background:#8B6244;color:#F8F4EF;font-size:14.5px;font-weight:600;letter-spacing:.2px">
+<label class="tk-btn"><input type="checkbox"><span class="sr-only">עצירה או הפעלה של ההודעות המתחלפות</span><svg class="ic-pause" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="#F8F4EF"><rect x="5" y="4" width="5" height="16" rx="1"></rect><rect x="14" y="4" width="5" height="16" rx="1"></rect></svg><svg class="ic-play" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="#F8F4EF"><path d="M7 4l13 8-13 8z"></path></svg></label>
 <span><a href="https://wa.me/972546544674?text=%D7%94%D7%99%D7%99%20%D7%92%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%90%D7%9E%D7%AA%20%D7%98%D7%99%D7%A4%D7%95%D7%9C" target="_blank" rel="noopener">התאמת טיפול ומחיר אישי בוואטסאפ ←</a></span>
 <span>משלוח חינם מעל ₪300 למרכז ולצפון</span>
 <span>שתי קליניקות: ראש העין · קרית טבעון</span>
@@ -116,6 +133,7 @@ section[id]{scroll-margin-top:84px}
 </div>
 </div>
 </header>
+<main id="main" tabindex="-1" style="outline:none">
 
 <section id="top" class="hero" style="display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:stretch;min-height:clamp(600px,calc(100vh - 119px),860px)">
 <div class="hero-text" style="min-width:0;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:clamp(44px,6vw,88px) max(clamp(20px,5vw,48px),calc((100vw - 1200px) / 2 + 48px)) clamp(44px,6vw,88px) clamp(32px,4vw,64px)">
@@ -155,7 +173,7 @@ section[id]{scroll-margin-top:84px}
 <p style="margin:0;font-size:15px;font-weight:600;letter-spacing:.5px;color:#8B6244">תוצאות אמיתיות מהקליניקה</p>
 <h2 style="margin:0;font-family:'Bellefair',serif;font-weight:400;font-size:clamp(38px,4.4vw,58px);line-height:1.1">לפני ואחרי. גררי וראי בעצמך.</h2>
 </div>
-<p style="margin:0;max-width:420px;font-size:18px;line-height:1.7;color:#6B5B50">באקנה אין קסמים: יש תהליך, עקביות וסבלנות. כל התמונות של מטופלות אמיתיות, ומתפרסמות באישורן.</p>
+<p style="margin:0;max-width:420px;font-size:18px;line-height:1.7;color:#6B5B50">באקנה אין קסמים: יש תהליך, עקביות וסבלנות. כל התמונות של מטופלות אמיתיות, ומתפרסמות באישורן. התוצאות משתנות ממטופלת למטופלת.</p>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,56px);align-items:center">
 <div class="ba" style="flex:1 1 560px;min-width:0">
@@ -274,8 +292,8 @@ section[id]{scroll-margin-top:84px}
 <span dir="ltr" style="font-family:'Jost',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#6B5B50">Electroporation</span>
 </div>
 <h3 style="margin:6px 0 0;font-family:'Bellefair',serif;font-weight:400;font-size:28px">אלקטרופורציה</h3>
-<p style="margin:0;font-size:16.5px;line-height:1.75;color:#6B5B50">מזותרפיה ללא מחטים: פולסים חשמליים עדינים פותחים מעברים זמניים בעור, והחומרים הפעילים חודרים לעומק, בלי כאב.</p>
-<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">ללא מחטים</span><span class="chip">ללא כאב</span><span class="chip">לחות</span></div>
+<p style="margin:0;font-size:16.5px;line-height:1.75;color:#6B5B50">מזותרפיה ללא מחטים: פולסים חשמליים עדינים פותחים מעברים זמניים בעור, והחומרים הפעילים חודרים לעומק, בתחושה נעימה.</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">ללא מחטים</span><span class="chip">נעים לעור</span><span class="chip">לחות</span></div>
 <a class="tlink" href="https://wa.me/972546544674?text=%D7%94%D7%99%D7%99%20%D7%92%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%20%D7%90%D7%9C%D7%A7%D7%98%D7%A8%D7%95%D7%A4%D7%95%D7%A8%D7%A6%D7%99%D7%94%20%D7%95%D7%9C%D7%AA%D7%90%D7%9D%20%D7%AA%D7%95%D7%A8" target="_blank" rel="noopener" style="color:#8B6244">לתיאום והתאמה בוואטסאפ<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a>
 </article>
 
@@ -285,7 +303,7 @@ section[id]{scroll-margin-top:84px}
 <span dir="ltr" style="font-family:'Jost',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#6B5B50">LED Phototherapy</span>
 </div>
 <h3 style="margin:6px 0 0;font-family:'Bellefair',serif;font-weight:400;font-size:28px">פוטותרפיה</h3>
-<p style="margin:0;font-size:16.5px;line-height:1.75;color:#6B5B50">טיפול באור באורכי גל שונים: אור כחול מסייע בהפחתת חיידקי האקנה, ואור אדום מרגיע את העור ומעודד התחדשות.</p>
+<p style="margin:0;font-size:16.5px;line-height:1.75;color:#6B5B50">טיפול באור באורכי גל שונים: אור כחול לעור שמנוני ונוטה לפצעונים, ואור אדום שמרגיע את העור ותומך בהתחדשות שלו.</p>
 <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">אקנה</span><span class="chip">הרגעה</span><span class="chip">התחדשות</span></div>
 <a class="tlink" href="https://wa.me/972546544674?text=%D7%94%D7%99%D7%99%20%D7%92%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%20%D7%A4%D7%95%D7%98%D7%95%D7%AA%D7%A8%D7%A4%D7%99%D7%94%20%D7%95%D7%9C%D7%AA%D7%90%D7%9D%20%D7%AA%D7%95%D7%A8" target="_blank" rel="noopener" style="color:#8B6244">לתיאום והתאמה בוואטסאפ<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a>
 </article>
@@ -333,7 +351,7 @@ section[id]{scroll-margin-top:84px}
 <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:18px">
 <span dir="ltr" style="font-family:'Jost',sans-serif;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#D9B99A;text-align:right">Adele · LED Phototherapy</span>
 <h3 style="margin:0;font-family:'Bellefair',serif;font-weight:400;font-size:clamp(32px,3.2vw,44px);line-height:1.1">כיפת LED לפוטותרפיה</h3>
-<p style="margin:0;font-size:18px;line-height:1.75;color:#CBBBAE">כיפת אור שעוטפת את כל הפנים, עם אורכי גל שונים לכל מטרה: כחול לעור עם אקנה, אדום להרגעה ולהתחדשות, וירוק לאיזון הגוון. טיפול נעים, בלי כאב ובלי זמן החלמה, שמשתלב מצוין אחרי טיפול פנים או RF.</p>
+<p style="margin:0;font-size:18px;line-height:1.75;color:#CBBBAE">כיפת אור שעוטפת את כל הפנים, עם אורכי גל שונים לכל מטרה: כחול לעור עם אקנה, אדום להרגעה ולהתחדשות, וירוק לאיזון הגוון. טיפול נעים, בדרך כלל בלי זמן החלמה, שמשתלב מצוין אחרי טיפול פנים או RF.</p>
 <div style="display:flex;flex-wrap:wrap;gap:8px">
 <span style="padding:6px 14px;border-radius:999px;border:1px solid #4A3D34;font-size:14px;color:#EFE6DC">אור כחול · אקנה</span>
 <span style="padding:6px 14px;border-radius:999px;border:1px solid #4A3D34;font-size:14px;color:#EFE6DC">אור אדום · התחדשות</span>
@@ -524,6 +542,7 @@ section[id]{scroll-margin-top:84px}
 </div>
 </article>
 </div>
+<p style="margin:0;font-size:14.5px;line-height:1.7;color:#6B5B50">המידע כאן כללי ואינו מחליף ייעוץ רפואי. במקרה של רגישות, תגובה חריגה או מצב רפואי, יש לפנות לרופא.</p>
 </section>
 
 <section id="feedback" style="background:#EFE6DC">
@@ -555,17 +574,17 @@ section[id]{scroll-margin-top:84px}
 <div style="align-self:flex-end;max-width:84%;background:#E3F1D8;border-radius:14px 14px 14px 4px;padding:9px 12px 6px;box-shadow:0 1px 1px rgba(43,33,27,.08);display:flex;flex-direction:column;gap:2px">
 <p style="margin:0;font-size:15.5px;line-height:1.55;color:#1F2A1C;white-space:pre-line">בוקר טוב ❤️ מה נשמע?
 איך הפנים??</p>
-<span style="align-self:flex-end;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#6E7D66" dir="ltr"><svg aria-hidden="true" width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="#53A8D9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6-7"></path><path d="M6 9l1 0.5 7-7.5"></path></svg>8:46</span>
+<span style="align-self:flex-end;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#4E5C47" dir="ltr"><svg aria-hidden="true" width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="#53A8D9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6-7"></path><path d="M6 9l1 0.5 7-7.5"></path></svg>8:46</span>
 </div>
 <div style="align-self:flex-start;max-width:86%;background:#FFFFFF;border-radius:14px 14px 4px 14px;padding:9px 12px 6px;box-shadow:0 1px 1px rgba(43,33,27,.08);display:flex;flex-direction:column;gap:2px">
 <p style="margin:0;font-size:15.5px;line-height:1.55;color:#2B211B;white-space:pre-line">בוקר טובבב ❤️
 תקשיבייי גל, קמתי הבוקר עם פנים אחרות, חלקות ורכות, וממש מרגישים שאת משתמשת בחומרים איכותיים!
 זה היה טיפול כייפי ומושלם ברמות. תודה רבהה 🙏❤️</p>
-<span style="align-self:flex-end;font-size:11.5px;color:#8A7B70" dir="ltr">9:18</span>
+<span style="align-self:flex-end;font-size:11.5px;color:#6B5B50" dir="ltr">9:18</span>
 </div>
 <div style="align-self:flex-end;max-width:84%;background:#E3F1D8;border-radius:14px 14px 14px 4px;padding:9px 12px 6px;box-shadow:0 1px 1px rgba(43,33,27,.08);display:flex;flex-direction:column;gap:2px">
 <p style="margin:0;font-size:15.5px;line-height:1.55;color:#1F2A1C;white-space:pre-line">יואוו איך אני שמחה 😍😍😍 איזה כיףףף</p>
-<span style="align-self:flex-end;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#6E7D66" dir="ltr"><svg aria-hidden="true" width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="#53A8D9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6-7"></path><path d="M6 9l1 0.5 7-7.5"></path></svg>9:20</span>
+<span style="align-self:flex-end;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#4E5C47" dir="ltr"><svg aria-hidden="true" width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="#53A8D9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6-7"></path><path d="M6 9l1 0.5 7-7.5"></path></svg>9:20</span>
 </div>
 </div>
 </figure>
@@ -582,26 +601,26 @@ section[id]{scroll-margin-top:84px}
 <span style="align-self:center;padding:4px 12px;border-radius:8px;background:rgba(255,255,255,.75);font-size:12px;font-weight:600;color:#6B5B50">היום</span>
 <div style="align-self:flex-end;max-width:84%;background:#E3F1D8;border-radius:14px 14px 14px 4px;padding:9px 12px 6px;box-shadow:0 1px 1px rgba(43,33,27,.08);display:flex;flex-direction:column;gap:2px">
 <p style="margin:0;font-size:15.5px;line-height:1.55;color:#1F2A1C;white-space:pre-line">היי אהובה 🤍 מה שלומך?</p>
-<span style="align-self:flex-end;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#6E7D66" dir="ltr"><svg aria-hidden="true" width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="#53A8D9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6-7"></path><path d="M6 9l1 0.5 7-7.5"></path></svg>19:31</span>
+<span style="align-self:flex-end;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#4E5C47" dir="ltr"><svg aria-hidden="true" width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="#53A8D9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6-7"></path><path d="M6 9l1 0.5 7-7.5"></path></svg>19:31</span>
 </div>
 <div style="align-self:flex-end;max-width:84%;background:#E3F1D8;border-radius:14px 14px 14px 4px;padding:9px 12px 6px;box-shadow:0 1px 1px rgba(43,33,27,.08);display:flex;flex-direction:column;gap:2px">
 <p style="margin:0;font-size:15.5px;line-height:1.55;color:#1F2A1C;white-space:pre-line">איך הפנים??</p>
-<span style="align-self:flex-end;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#6E7D66" dir="ltr"><svg aria-hidden="true" width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="#53A8D9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6-7"></path><path d="M6 9l1 0.5 7-7.5"></path></svg>19:31</span>
+<span style="align-self:flex-end;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#4E5C47" dir="ltr"><svg aria-hidden="true" width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="#53A8D9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6-7"></path><path d="M6 9l1 0.5 7-7.5"></path></svg>19:31</span>
 </div>
 <div style="align-self:flex-start;max-width:86%;background:#FFFFFF;border-radius:14px 14px 4px 14px;padding:9px 12px 6px;box-shadow:0 1px 1px rgba(43,33,27,.08);display:flex;flex-direction:column;gap:2px">
 <p style="margin:0;font-size:15.5px;line-height:1.55;color:#2B211B;white-space:pre-line">אהובה שלי, הפנים מושלמות, זוהרות 😍
 והתכשירים אמאלההה, קמתי בבוקר וטסתי להתחיל שגרת בוקר 💕</p>
-<span style="align-self:flex-end;font-size:11.5px;color:#8A7B70" dir="ltr">20:07</span>
+<span style="align-self:flex-end;font-size:11.5px;color:#6B5B50" dir="ltr">20:07</span>
 </div>
 <div style="align-self:flex-start;max-width:86%;background:#FFFFFF;border-radius:14px 14px 4px 14px;padding:9px 12px 6px;box-shadow:0 1px 1px rgba(43,33,27,.08);display:flex;flex-direction:column;gap:2px">
 <p style="margin:0;font-size:15.5px;line-height:1.55;color:#2B211B;white-space:pre-line">איזה כיף לייי
 תודה שטיפלת בי ככה, היה לי מדהיים איתך</p>
-<span style="align-self:flex-end;font-size:11.5px;color:#8A7B70" dir="ltr">20:07</span>
+<span style="align-self:flex-end;font-size:11.5px;color:#6B5B50" dir="ltr">20:07</span>
 </div>
 <div style="align-self:flex-end;max-width:84%;background:#E3F1D8;border-radius:14px 14px 14px 4px;padding:9px 12px 6px;box-shadow:0 1px 1px rgba(43,33,27,.08);display:flex;flex-direction:column;gap:2px">
 <p style="margin:0;font-size:15.5px;line-height:1.55;color:#1F2A1C;white-space:pre-line">וואו איך אני שמחה אהובתי!!!
 כיף לי לשמוע ❤️❤️❤️</p>
-<span style="align-self:flex-end;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#6E7D66" dir="ltr"><svg aria-hidden="true" width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="#53A8D9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6-7"></path><path d="M6 9l1 0.5 7-7.5"></path></svg>20:21</span>
+<span style="align-self:flex-end;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#4E5C47" dir="ltr"><svg aria-hidden="true" width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="#53A8D9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6-7"></path><path d="M6 9l1 0.5 7-7.5"></path></svg>20:21</span>
 </div>
 </div>
 </figure>
@@ -620,7 +639,7 @@ section[id]{scroll-margin-top:84px}
 <p style="margin:0;font-size:15.5px;line-height:1.55;color:#2B211B;white-space:pre-line">בכבוד גדול אפשר להעלות את התוצאות המדהימות שזכיתי לקבל ממעשי ידייך הזהב ממוש, תוברכי ❤️
 כל דקה אצלך הייתה שווה כדי להסתכל על עצמי באהבה כל בוקר אחרי הטיפול שלך.
 אין כמוך ולא יהיו עוד תותחיות 😍</p>
-<span style="align-self:flex-end;font-size:11.5px;color:#8A7B70" dir="ltr">22:50</span>
+<span style="align-self:flex-end;font-size:11.5px;color:#6B5B50" dir="ltr">22:50</span>
 </div>
 <span style="align-self:flex-start;margin-top:-4px;padding:2px 8px;border-radius:999px;background:#FFFFFF;border:1px solid #E4D6C7;font-size:13px">❤️</span>
 </div>
@@ -774,7 +793,7 @@ section[id]{scroll-margin-top:84px}
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg>
 שליחה בוואטסאפ
 </a>
-<p style="margin:0;font-size:14px;color:#6B5B50;text-align:center">הפרטים נשלחים רק אליי, ישירות בוואטסאפ.</p>
+<p style="margin:0;font-size:14px;line-height:1.6;color:#6B5B50;text-align:center">הפרטים עוברים אליי בוואטסאפ ומשמשים רק כדי לחזור אלייך ולתאם טיפול. מסירתם אינה חובה. <a href="privacy.html">מדיניות הפרטיות</a></p>
 </form>
 </div>
 </section>
@@ -800,6 +819,7 @@ section[id]{scroll-margin-top:84px}
 </div>
 </section>
 
+</main>
 <footer class="foot" style="background:#2B211B;color:#CBBBAE">
 <div style="max-width:1200px;margin:0 auto;padding:56px clamp(20px,5vw,48px) 32px;display:flex;flex-direction:column;gap:36px">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:28px">
@@ -816,6 +836,7 @@ section[id]{scroll-margin-top:84px}
 </div>
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:24px;border-top:1px solid #4A3D34;font-size:14px">
 <span>קליניקה לקוסמטיקה מתקדמת P.M.E · ניסים אלוני 12, ראש העין · הכרמל 50, קרית טבעון</span>
+<nav aria-label="מידע משפטי" style="display:flex;flex-wrap:wrap;gap:8px 20px"><a href="accessibility.html">הצהרת נגישות</a><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תקנון ומדיניות ביטולים</a></nav>
 <span>© 2026 Gal Eshed Advanced Skin Care. כל הזכויות שמורות.</span>
 </div>
 </div>
@@ -826,13 +847,13 @@ section[id]{scroll-margin-top:84px}
 (function(){
 const CASES = [
       { num: 'מקרה 1', title: 'אקנה דלקתית, שנה וחצי של תהליך', note: 'שנה וחצי עברה בין התמונה הראשונה לשנייה, ובדרך גם הריון ולידה. התוצאה היא שילוב של טיפולים בקליניקה, התמדה, מחויבות ועבודה נכונה בבית.', tags: ['אקנה דלקתית', '18 חודשים', 'קליניקה + שגרה ביתית'], before: 'images/ba1_before.jpg', after: 'images/ba1_after.jpg' },
-      { num: 'מקרה 2', title: 'אקנה בלחיים, עור נקי', note: 'פצעונים ודלקתיות באזור הלחיים, עד עור נקי, רגוע ואחיד יותר.', tags: ['אקנה', 'הרגעת דלקתיות'], before: 'images/ba2_before.jpg', after: 'images/ba2_after.jpg' },
+      { num: 'מקרה 2', title: 'אקנה בלחיים, עור נקי', note: 'פצעונים ודלקתיות באזור הלחיים, עד עור נקי, רגוע ואחיד יותר.', tags: ['אקנה', 'הרגעת אדמומיות'], before: 'images/ba2_before.jpg', after: 'images/ba2_after.jpg' },
       { num: 'מקרה 3', title: 'אקנה פעילה, עור זוהר', note: 'עוד תוצאה של עור נקי מאקנה: פחות פצעונים, פחות אדמומיות, ועור עם ברק בריא.', tags: ['אקנה פעילה', 'זוהר ולחות'], before: 'images/ba3_before.jpg', after: 'images/ba3_after.jpg' },
       { num: 'מקרה 4', title: 'פצעונים ומרקם', note: 'פצעונים בודדים ומרקם לא אחיד, עד עור חלק ונקי יותר.', tags: ['פצעונים', 'מרקם העור'], before: 'images/ba4_before.jpg', after: 'images/ba4_after.jpg' },
       { num: 'מקרה 5', title: 'אחרי טיפול אחד בלבד', note: 'טיפול אחד בקליניקה, יחד עם התאמת פרוטוקול לטיפול בבית. האדמומיות והפצעונים נרגעו, והעור נראה אחיד ונקי יותר כבר מהשלב הראשון.', tags: ['טיפול אחד', 'פרוטוקול ביתי'], before: 'images/ba5_before.jpg', after: 'images/ba5_after.jpg' }
     ];
 const SKINS = [
-      { name: 'עור שמן ונוטה לאקנה', en: 'Oily · Acne-prone', signs: 'ברק במהלך היום, נקבוביות מורחבות, גודש, פצעונים ודלקתיות שחוזרים.', care: 'ניקוי עמוק, איזון הפרשת השומן והרגעת הדלקתיות, יחד עם שגרה ביתית עקבית שבונה את התוצאה בין הטיפולים.', tx: ['פוטותרפיה · אור כחול', 'טיפולי פנים', 'RF מיקרו־נידלינג לצלקות'] },
+      { name: 'עור שמן ונוטה לאקנה', en: 'Oily · Acne-prone', signs: 'ברק במהלך היום, נקבוביות מורחבות, גודש, פצעונים ודלקתיות שחוזרים.', care: 'ניקוי עמוק, איזון הפרשת השומן והרגעת האדמומיות, יחד עם שגרה ביתית עקבית שבונה את התוצאה בין הטיפולים.', tx: ['פוטותרפיה · אור כחול', 'טיפולי פנים', 'RF מיקרו־נידלינג לצלקות'] },
       { name: 'עור מעורב', en: 'Combination', signs: 'אזור T שמנוני (מצח, אף וסנטר), ולחיים רגילות או יבשות.', care: 'טיפול שמאזן בין האזורים: ניקוי והפחתת שומן במקום שצריך, ולחות והזנה בשאר הפנים.', tx: ['טיפולי פנים', 'אלקטרופורציה', 'פוטותרפיה'] },
       { name: 'עור יבש ומיובש', en: 'Dry · Dehydrated', signs: 'תחושת מתיחות אחרי ניקוי, קילופים, מראה עייף וקווים עדינים שבולטים יותר.', care: 'החזרת לחות לעומק העור וחיזוק מחסום העור, עם חומרים פעילים כמו חומצה היאלורונית.', tx: ['מזותרפיה', 'אלקטרופורציה', 'טיפולי פנים מזינים'] },
       { name: 'עור רגיש', en: 'Sensitive', signs: 'אדמומיות, צריבה או גירוד, ותגובה מהירה למוצרים חדשים או לשינויי מזג אוויר.', care: 'עבודה עדינה: הרגעה, חיזוק מחסום העור ובחירה זהירה של חומרים ושל עוצמות הטיפול.', tx: ['פוטותרפיה · אור אדום', 'טיפולי פנים מרגיעים'] },

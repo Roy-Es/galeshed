@@ -40,6 +40,21 @@ section[id]{scroll-margin-top:84px}
 .mpanel nav a{display:flex;align-items:center;justify-content:space-between;min-height:54px;border-bottom:1px solid #EADFD3;color:#2B211B;text-decoration:none;font-size:19px;font-weight:600}
 .mpanel nav a:active{color:#7D573B}
 @media (max-width:860px){.mnav{display:block}}
+.skip{position:absolute;right:12px;top:-80px;z-index:100;padding:10px 18px;border-radius:10px;background:#2B211B;color:#F8F4EF !important;font-weight:700;text-decoration:none}
+.skip:focus{top:10px}
+:focus-visible{outline:2px solid #8B6244;outline-offset:3px}
+.foot :focus-visible,#how :focus-visible{outline-color:#E9D3BD}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ticker>span{padding:0 46px !important}
+.tk-btn{position:absolute;left:8px;top:50%;transform:translateY(-50%);z-index:2;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(255,255,255,.16)}
+.tk-btn:hover{background:rgba(255,255,255,.28)}
+.tk-btn input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.tk-btn .ic-play{display:none}
+.tk-btn:has(input:checked) .ic-play{display:block}.tk-btn:has(input:checked) .ic-pause{display:none}
+.tk-btn:has(input:focus-visible){outline:2px solid #F8F4EF;outline-offset:2px}
+.ticker:has(.tk-btn input:checked)>span{animation:none;opacity:0;visibility:hidden}
+.ticker:has(.tk-btn input:checked)>span:first-of-type{opacity:1;visibility:visible;transform:none}
+.ticker:hover>span{animation-play-state:paused}
 .sitehead .logo{height:46px;width:auto;display:block}
 @media (max-width:1040px){.heroimg{order:-1}}
 @media (max-width:560px){.sitehead .logo{height:36px}}
@@ -65,7 +80,9 @@ section[id]{scroll-margin-top:84px}
 <body>
 <div dir="rtl" style="font-family:'Assistant',sans-serif;color:#2B211B;background:#F8F4EF;overflow-x:clip">
 
+<a class="skip" href="#main">דלג לתוכן הראשי</a>
 <div class="ticker" role="region" aria-label="עדכונים" style="background:#8B6244;color:#F8F4EF;font-size:14.5px;font-weight:600;letter-spacing:.2px">
+<label class="tk-btn"><input type="checkbox"><span class="sr-only">עצירה או הפעלה של ההודעות המתחלפות</span><svg class="ic-pause" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="#F8F4EF"><rect x="5" y="4" width="5" height="16" rx="1"></rect><rect x="14" y="4" width="5" height="16" rx="1"></rect></svg><svg class="ic-play" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="#F8F4EF"><path d="M7 4l13 8-13 8z"></path></svg></label>
 <span><a href="https://wa.me/972546544674?text=%D7%94%D7%99%D7%99%20%D7%92%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%90%D7%9E%D7%AA%20%D7%98%D7%99%D7%A4%D7%95%D7%9C" target="_blank" rel="noopener">התאמת טיפול ומחיר אישי בוואטסאפ ←</a></span>
 <span>משלוח חינם מעל ₪300 למרכז ולצפון</span>
 <span>שתי קליניקות: ראש העין · קרית טבעון</span>
@@ -105,6 +122,7 @@ section[id]{scroll-margin-top:84px}
 </div>
 </div>
 </header>
+<main id="main" tabindex="-1" style="outline:none">
 
 <section style="max-width:1200px;margin:0 auto;padding:clamp(48px,7vw,96px) clamp(20px,5vw,48px) clamp(40px,5vw,64px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px">
 <div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:22px">
@@ -184,6 +202,7 @@ section[id]{scroll-margin-top:84px}
 להמלצה אישית בוואטסאפ
 </a>
 </div>
+<p style="margin:0;font-size:14.5px;line-height:1.7;color:#CBBBAE">התכשירים הם תכשירים קוסמטיים ואינם מיועדים לטיפול רפואי. המחיר שנמסר בוואטסאפ הוא המחיר הסופי לתשלום. אפשר לבטל הזמנה בתוך 14 יום לפי חוק הגנת הצרכן. כל הפרטים ב<a href="terms.html" style="color:#F8F4EF">תקנון ומדיניות הביטולים</a>.</p>
 </div>
 </section>
 
@@ -208,9 +227,11 @@ section[id]{scroll-margin-top:84px}
 </div>
 </section>
 
+</main>
 <footer class="foot" style="background:#2B211B;color:#CBBBAE;border-top:1px solid #4A3D34">
 <div style="max-width:1200px;margin:0 auto;padding:32px clamp(20px,5vw,48px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px">
 <span>קליניקה לקוסמטיקה מתקדמת P.M.E · ראש העין · קרית טבעון · <a href="tel:+972546544674" dir="ltr">054-654-4674</a></span>
+<nav aria-label="מידע משפטי" style="display:flex;flex-wrap:wrap;gap:8px 20px"><a href="accessibility.html">הצהרת נגישות</a><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תקנון ומדיניות ביטולים</a></nav>
 <span>© 2026 Gal Eshed Advanced Skin Care</span>
 </div>
 </footer>
@@ -221,13 +242,13 @@ section[id]{scroll-margin-top:84px}
 const P = [
       { n: 'Clearest Balancing Cleanser', brand: 'Hava Zingboim', cat: 'ניקוי', d: 'תרחיץ ניקוי בפורמולה שמווסתת ומאזנת את העור. מנקה ביסודיות בלי לפגוע בשכבת ההגנה הטבעית: ניקוי, חידוש, טיהור והרגעה בתכשיר אחד.', fit: 'עור שמן, מעורב ונוטה לאקנה', f: ['acne'], src: 'images/p_cleanser.jpg' },
       { n: 'Foaming Cleanser', brand: 'Hava Zingboim', cat: 'ניקוי', d: 'נוזל ניקוי מקציף במרקם קליל, שמסיר שאריות לכלוך ואיפור בלי לייבש. מעודד חידוש תאים, מטהר את הנקבוביות ומעלה את רמת הלחות.', fit: 'כל סוגי העור', f: ['hydra'], src: 'images/p_foaming.jpg' },
-      { n: 'Clarifying Mask', brand: 'Hava Zingboim', cat: 'מסכה', d: 'מסכה טיפולית לעור עם נטייה לפצעונים: מורידה את הדלקתיות, מפחיתה את ייצור השומן, מחזקת את שכבת ההגנה ומשאירה עור רך ונעים.', fit: 'עור שמן ונוטה לפצעונים', f: ['acne'], src: 'images/p_clarifying.jpg' },
-      { n: 'Purifying Kit', brand: 'Hava Zingboim', cat: 'ערכה', d: 'הערכה המטהרת: Purifying Extract שמווסת את הפרשת השומן ומבהיר כתמים, Active Gel עם תמצית קולאוס שמסייע בחיסול החיידקים הגורמים לאקנה, ו־Clarifying Mask.', fit: 'עור עם פצעונים ואקנה', f: ['acne', 'pig'], src: 'images/p_kit.jpg' },
-      { n: 'Azel-X Cream', brand: 'Hava Zingboim', cat: 'קרם', d: 'קרם פעיל לעור יבש, דק ובעל נטייה לאקנה. רכיבים אנטי־דלקתיים ומבהירים שמטהרים את העור, מבהירים כתמים שנשארו אחרי פצעים ומחזירים לחות.', fit: 'עור יבש עם נטייה לאקנה', f: ['acne', 'pig', 'hydra'], src: 'images/p_azelx.jpg' },
+      { n: 'Clarifying Mask', brand: 'Hava Zingboim', cat: 'מסכה', d: 'מסכה לעור עם נטייה לפצעונים: מרגיעה את מראה האדמומיות, מאזנת את מראה השומניות, תומכת בשכבת ההגנה של העור ומשאירה עור רך ונעים.', fit: 'עור שמן ונוטה לפצעונים', f: ['acne'], src: 'images/p_clarifying.jpg' },
+      { n: 'Purifying Kit', brand: 'Hava Zingboim', cat: 'ערכה', d: 'הערכה המטהרת: Purifying Extract שמווסת את הפרשת השומן ומבהיר כתמים, Active Gel עם תמצית קולאוס לעור עם נטייה לפצעונים, ו־Clarifying Mask.', fit: 'עור עם פצעונים ואקנה', f: ['acne', 'pig'], src: 'images/p_kit.jpg' },
+      { n: 'Azel-X Cream', brand: 'Hava Zingboim', cat: 'קרם', d: 'קרם פעיל לעור יבש, דק ובעל נטייה לאקנה. רכיבים מרגיעים ומבהירים למראה נקי ואחיד יותר, שמבהירים את מראה הכתמים שנשארו אחרי פצעונים ומחזירים לחות.', fit: 'עור יבש עם נטייה לאקנה', f: ['acne', 'pig', 'hydra'], src: 'images/p_azelx.jpg' },
       { n: 'Remicronized Face Serum', brand: 'Hava Zingboim', cat: 'סרום', d: 'סרום עוצמתי עם קולגן פבריל ופפטידים, למיצוק מיידי, הידוק וזוהר.', fit: 'עור בוגר, איבוד מוצקות', f: ['age'], src: 'images/p_remicronized.jpg' },
       { n: 'N.Bio Peptide', brand: 'Hava Zingboim', cat: 'סרום', d: 'נוסחה שפותחה לתיקון ולמניעה של סימני הזדקנות הורמונלית וגנטית. מבהירה, משפרת את מרקם העור, את הלחות, את המיצוק ואת הגמישות.', fit: 'עור בוגר', f: ['age', 'hydra'], src: 'images/p_nbio.jpg' },
       { n: 'Prophecy Eye', brand: 'Hava Zingboim', cat: 'קרם עיניים', d: 'קרם עיניים שמחדיר חומצה היאלורונית לשכבות העור: לחות לאזור העפעפיים, הגנה מרדיקלים חופשיים, הקלה במראה הכהויות ושיפור קמטוטים.', fit: 'אזור העיניים, כל סוגי העור', f: ['age', 'hydra'], src: 'images/p_prophecy.jpg' },
-      { n: 'ProbiotiX Mask', brand: 'Biopeptix', cat: 'מסכה', d: 'מסכה להרגעה ולאיזון של עור דלקתי, אדום ומגורה. תמציות צמחים שמחזקות את מחסום העור ותומכות במערכת החיסון הטבעית שלו.', fit: 'עור רגיש, אדמומי ודלקתי', f: ['hydra', 'acne'], src: 'images/p_probiotix.jpg' },
+      { n: 'ProbiotiX Mask', brand: 'Biopeptix', cat: 'מסכה', d: 'מסכה להרגעה ולאיזון של עור רגיש, אדמומי ומגורה. תמציות צמחים שתומכות במחסום הטבעי של העור.', fit: 'עור רגיש ואדמומי', f: ['hydra', 'acne'], src: 'images/p_probiotix.jpg' },
       { n: 'Tirosinol Serum', brand: 'KB Pure', cat: 'סרום הבהרה', d: 'סרום הבהרה לכתמים ולגוון לא אחיד, לשגרה יומיומית יחד עם הגנה מהשמש.', fit: 'פיגמנטציה וכתמים', f: ['pig'], src: 'images/p_tirosinol.jpg' },
       { n: 'Pupo Powder SPF 50', brand: 'KB Pure', cat: 'הגנה', d: 'אבקת הגנה מהשמש במכל עם מברשת, בגוון אוניברסלי שמתאים לכל גווני העור. מכילה רכיבים צמחיים ונוגדי חמצון, ומשאירה גימור מט ונעים.', fit: 'עור שומני, הגנה במהלך היום', f: ['acne', 'pig'], src: 'images/p_pupo.jpg' }
     ];
