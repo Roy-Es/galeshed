@@ -25,12 +25,29 @@ a{color:#7D573B}a:hover{color:#2B211B}
 button{font:inherit}
 button:focus-visible,a:focus-visible{outline:2px solid #7D573B;outline-offset:2px}
 @media (max-width:860px){.navlinks{display:none !important}}
-@media (max-width:560px){header .btn{padding:0 14px !important;font-size:14px !important;gap:6px !important}header a[dir=ltr]{gap:8px !important}header a[dir=ltr]>span:first-child{font-size:30px !important}header a[dir=ltr]>span:last-child>span:first-child{font-size:16px !important}header a[dir=ltr]>span:last-child>span:last-child{font-size:8px !important;letter-spacing:2px !important}}
+.ticker{position:relative;height:40px;overflow:hidden}
+.ticker>span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;text-align:center;opacity:0;visibility:hidden;animation:geTick 12s infinite both}
+.ticker>span:nth-child(2){animation-delay:4s}.ticker>span:nth-child(3){animation-delay:8s}
+@keyframes geTick{0%{opacity:0;visibility:hidden;transform:translateY(8px)}4%,30%{opacity:1;visibility:visible;transform:none}34%,100%{opacity:0;visibility:hidden;transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.ticker>span{animation:none}.ticker>span:first-child{opacity:1;visibility:visible}}
+.ticker a{color:inherit;text-underline-offset:3px}
+.tip summary{list-style:none;cursor:pointer}.tip summary::-webkit-details-marker{display:none}
+.tip .plus{transition:transform .25s ease}.tip[open] .plus{transform:rotate(45deg)}
+.tip li::marker{color:#8B6244}.tip[open] .more{display:none}.tip:not([open]) .less{display:none}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border-radius:999px;background:#F3ECE4;color:#5C4636;font-size:13.5px;font-weight:600}
+.tlink{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:10px;font-weight:700;font-size:15.5px;text-decoration:none}
+.tlink:hover{gap:12px}
+@media (max-width:560px){header .btn{padding:0 14px !important;font-size:14px !important;gap:6px !important}header a[dir=ltr]{gap:8px !important}header a[dir=ltr]>span:first-child{font-size:30px !important}header a[dir=ltr]>span:last-child>span:first-child{font-size:16px !important}header a[dir=ltr]>span:last-child>span:last-child{font-size:8px !important;letter-spacing:2px !important}.ticker{font-size:13px !important}}
 </style>
 </head>
 <body>
 <div dir="rtl" style="font-family:'Assistant',sans-serif;color:#2B211B;background:#F8F4EF;overflow-x:clip">
 
+<div class="ticker" role="region" aria-label="עדכונים" style="background:#8B6244;color:#F8F4EF;font-size:14.5px;font-weight:600;letter-spacing:.2px">
+<span><a href="https://wa.me/972546544674?text=%D7%94%D7%99%D7%99%20%D7%92%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%90%D7%9E%D7%AA%20%D7%98%D7%99%D7%A4%D7%95%D7%9C" target="_blank" rel="noopener">התאמת טיפול ומחיר אישי בוואטסאפ ←</a></span>
+<span>משלוח חינם מעל ₪300 למרכז ולצפון</span>
+<span>שתי קליניקות: ראש העין · קרית טבעון</span>
+</div>
 <header style="border-bottom:1px solid #E4D6C7;background:#F8F4EF">
 <div style="max-width:1200px;margin:0 auto;padding:16px clamp(20px,5vw,48px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
 <a href="index.html" dir="ltr" aria-label="Gal Eshed Advanced Skin Care – לדף הבית" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#2B211B">
@@ -75,6 +92,21 @@ button:focus-visible,a:focus-visible{outline:2px solid #7D573B;outline-offset:2p
 </div>
 </section>
 
+<section aria-label="מוצר החודש" style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px) clamp(40px,5vw,64px)">
+<div style="background:#2B211B;color:#F8F4EF;border-radius:32px;overflow:hidden;display:flex;flex-wrap:wrap;align-items:stretch">
+<div class="zoom" style="flex:1 1 320px;min-height:340px;background:#FFFFFF;overflow:hidden"><img src="images/p_remicronized.jpg" alt="Remicronized Face Serum של Hava Zingboim" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div style="flex:1 1 420px;padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:14px">
+<p style="margin:0;font-size:15px;font-weight:600;letter-spacing:.5px;color:#D9B99A">מוצר החודש</p>
+<h2 dir="ltr" style="margin:0;text-align:right;font-family:'Bellefair',serif;font-weight:400;font-size:clamp(32px,3.6vw,48px);line-height:1.1">Remicronized Face Serum</h2>
+<span dir="ltr" style="text-align:right;font-family:'Jost',sans-serif;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#CBBBAE">Hava Zingboim</span>
+<p style="margin:0;font-size:18px;line-height:1.7;color:#E9DFD6">סרום עוצמתי עם קולגן פבריל ופפטידים, למיצוק מיידי, הידוק וזוהר. מתאים במיוחד לעור בוגר שאיבד מהמוצקות שלו.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+<a class="btn" href="https://wa.me/972546544674?text=%D7%94%D7%99%D7%99%20%D7%92%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20Remicronized%20Face%20Serum%20%D7%A9%D7%9C%20Hava%20Zingboim%20%D7%95%D7%A2%D7%9C%20%D7%94%D7%9E%D7%97%D7%99%D7%A8" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:#F8F4EF;color:#2B211B;text-decoration:none;font-weight:700;font-size:17px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg>למחיר והתאמה בוואטסאפ</a>
+</div>
+</div>
+</div>
+</section>
+
 <section id="products" style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px) clamp(72px,9vw,112px);display:flex;flex-direction:column;gap:32px">
 <div role="group" aria-label="סינון לפי מטרה" id="filters" style="display:flex;flex-wrap:wrap;gap:10px">
 </div>
@@ -114,6 +146,27 @@ button:focus-visible,a:focus-visible{outline:2px solid #7D573B;outline-offset:2p
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg>
 להמלצה אישית בוואטסאפ
 </a>
+</div>
+</div>
+</section>
+
+<section aria-label="למה אצלי" style="background:#EFE6DC;border-top:1px solid #E4D6C7">
+<div style="max-width:1200px;margin:0 auto;padding:32px clamp(20px,5vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 28px">
+<div style="display:flex;align-items:center;gap:14px;padding:6px 0">
+<span style="flex:none;width:48px;height:48px;border-radius:50%;background:#FFFFFF;border:1px solid #E4D6C7;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8B6244" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg></span>
+<span style="display:flex;flex-direction:column;gap:2px;line-height:1.3"><span style="font-weight:700;font-size:16.5px">מענה אישי בוואטסאפ</span><span style="font-size:14.5px;color:#6B5B50">ישירות ממני, בלי מוקד</span></span>
+</div>
+<div style="display:flex;align-items:center;gap:14px;padding:6px 0">
+<span style="flex:none;width:48px;height:48px;border-radius:50%;background:#FFFFFF;border:1px solid #E4D6C7;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8B6244" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path></svg></span>
+<span style="display:flex;flex-direction:column;gap:2px;line-height:1.3"><span style="font-weight:700;font-size:16.5px">אבחון והתאמה אישית</span><span style="font-size:14.5px;color:#6B5B50">טיפול ושגרה לפי העור שלך</span></span>
+</div>
+<div style="display:flex;align-items:center;gap:14px;padding:6px 0">
+<span style="flex:none;width:48px;height:48px;border-radius:50%;background:#FFFFFF;border:1px solid #E4D6C7;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8B6244" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"></circle><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"></path></svg></span>
+<span style="display:flex;flex-direction:column;gap:2px;line-height:1.3"><span style="font-weight:700;font-size:16.5px">מוסמכת P.M.E</span><span style="font-size:14.5px;color:#6B5B50">מבית Hava Zingboim</span></span>
+</div>
+<div style="display:flex;align-items:center;gap:14px;padding:6px 0">
+<span style="flex:none;width:48px;height:48px;border-radius:50%;background:#FFFFFF;border:1px solid #E4D6C7;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8B6244" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"></path><path d="M14 10h4l3 3v3h-7"></path><circle cx="7" cy="17.5" r="1.7"></circle><circle cx="17" cy="17.5" r="1.7"></circle></svg></span>
+<span style="display:flex;flex-direction:column;gap:2px;line-height:1.3"><span style="font-weight:700;font-size:16.5px">משלוח חינם מעל ₪300</span><span style="font-size:14.5px;color:#6B5B50">למרכז ולצפון</span></span>
 </div>
 </div>
 </section>

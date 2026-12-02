@@ -28,12 +28,29 @@ input,select,button{font:inherit}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid #7D573B;outline-offset:2px}
 .ba input[type=range]:focus-visible{outline:none}
 @media (max-width:860px){.navlinks{display:none !important}}
-@media (max-width:560px){header .btn{padding:0 14px !important;font-size:14px !important;gap:6px !important}header a[dir=ltr]{gap:8px !important}header a[dir=ltr]>span:first-child{font-size:30px !important}header a[dir=ltr]>span:last-child>span:first-child{font-size:16px !important}header a[dir=ltr]>span:last-child>span:last-child{font-size:8px !important;letter-spacing:2px !important}}
+.ticker{position:relative;height:40px;overflow:hidden}
+.ticker>span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;text-align:center;opacity:0;visibility:hidden;animation:geTick 12s infinite both}
+.ticker>span:nth-child(2){animation-delay:4s}.ticker>span:nth-child(3){animation-delay:8s}
+@keyframes geTick{0%{opacity:0;visibility:hidden;transform:translateY(8px)}4%,30%{opacity:1;visibility:visible;transform:none}34%,100%{opacity:0;visibility:hidden;transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.ticker>span{animation:none}.ticker>span:first-child{opacity:1;visibility:visible}}
+.ticker a{color:inherit;text-underline-offset:3px}
+.tip summary{list-style:none;cursor:pointer}.tip summary::-webkit-details-marker{display:none}
+.tip .plus{transition:transform .25s ease}.tip[open] .plus{transform:rotate(45deg)}
+.tip li::marker{color:#8B6244}.tip[open] .more{display:none}.tip:not([open]) .less{display:none}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border-radius:999px;background:#F3ECE4;color:#5C4636;font-size:13.5px;font-weight:600}
+.tlink{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:10px;font-weight:700;font-size:15.5px;text-decoration:none}
+.tlink:hover{gap:12px}
+@media (max-width:560px){header .btn{padding:0 14px !important;font-size:14px !important;gap:6px !important}header a[dir=ltr]{gap:8px !important}header a[dir=ltr]>span:first-child{font-size:30px !important}header a[dir=ltr]>span:last-child>span:first-child{font-size:16px !important}header a[dir=ltr]>span:last-child>span:last-child{font-size:8px !important;letter-spacing:2px !important}.ticker{font-size:13px !important}}
 </style>
 </head>
 <body>
 <div dir="rtl" style="font-family:'Assistant',sans-serif;color:#2B211B;background:#F8F4EF;overflow-x:clip">
 
+<div class="ticker" role="region" aria-label="עדכונים" style="background:#8B6244;color:#F8F4EF;font-size:14.5px;font-weight:600;letter-spacing:.2px">
+<span><a href="https://wa.me/972546544674?text=%D7%94%D7%99%D7%99%20%D7%92%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%90%D7%9E%D7%AA%20%D7%98%D7%99%D7%A4%D7%95%D7%9C" target="_blank" rel="noopener">התאמת טיפול ומחיר אישי בוואטסאפ ←</a></span>
+<span>משלוח חינם מעל ₪300 למרכז ולצפון</span>
+<span>שתי קליניקות: ראש העין · קרית טבעון</span>
+</div>
 <header style="border-bottom:1px solid #E4D6C7;background:#F8F4EF">
 <div style="max-width:1200px;margin:0 auto;padding:16px clamp(20px,5vw,48px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
 <a href="#top" dir="ltr" aria-label="Gal Eshed Advanced Skin Care – לראש הדף" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#2B211B">
@@ -201,6 +218,8 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 </div>
 <h3 style="margin:6px 0 0;font-family:'Bellefair',serif;font-weight:400;font-size:28px">RF פרקשיונל</h3>
 <p style="margin:0;font-size:16.5px;line-height:1.75;color:#6B5B50">אנרגיית גלי רדיו שמועברת לעומק העור דרך מיקרו־מחטים ומעודדת התחדשות וייצור קולגן. לשיפור מרקם, נקבוביות, קמטוטים וצלקות אקנה.</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">מרקם</span><span class="chip">נקבוביות</span><span class="chip">צלקות אקנה</span></div>
+<a class="tlink" href="https://wa.me/972546544674?text=%D7%94%D7%99%D7%99%20%D7%92%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%20RF%20%D7%A4%D7%A8%D7%A7%D7%A9%D7%99%D7%95%D7%A0%D7%9C%20%D7%95%D7%9C%D7%AA%D7%90%D7%9D%20%D7%AA%D7%95%D7%A8" target="_blank" rel="noopener" style="color:#8B6244">לתיאום והתאמה בוואטסאפ<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a>
 </article>
 
 <article class="card" style="background:#FFFFFF;border:1px solid #EADFD3;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px">
@@ -210,6 +229,8 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 </div>
 <h3 style="margin:6px 0 0;font-family:'Bellefair',serif;font-weight:400;font-size:28px">גלי רדיו</h3>
 <p style="margin:0;font-size:16.5px;line-height:1.75;color:#6B5B50">חימום עדין ומבוקר של שכבות העור העמוקות, שמעודד ייצור קולגן ואלסטין. התוצאה: עור מוצק, מתוח וחיוני יותר.</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">מיצוק</span><span class="chip">אנטי־אייג׳ינג</span></div>
+<a class="tlink" href="https://wa.me/972546544674?text=%D7%94%D7%99%D7%99%20%D7%92%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%20%D7%92%D7%9C%D7%99%20%D7%A8%D7%93%D7%99%D7%95%20%D7%95%D7%9C%D7%AA%D7%90%D7%9D%20%D7%AA%D7%95%D7%A8" target="_blank" rel="noopener" style="color:#8B6244">לתיאום והתאמה בוואטסאפ<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a>
 </article>
 
 <article class="card" style="background:#FFFFFF;border:1px solid #EADFD3;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px">
@@ -219,6 +240,8 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 </div>
 <h3 style="margin:6px 0 0;font-family:'Bellefair',serif;font-weight:400;font-size:28px">מזותרפיה</h3>
 <p style="margin:0;font-size:16.5px;line-height:1.75;color:#6B5B50">החדרת קוקטייל של חומרים פעילים, כמו חומצה היאלורונית וויטמינים, לשכבות העור. ללחות עמוקה, זוהר והבהרה.</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">לחות עמוקה</span><span class="chip">זוהר</span><span class="chip">הבהרה</span></div>
+<a class="tlink" href="https://wa.me/972546544674?text=%D7%94%D7%99%D7%99%20%D7%92%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%20%D7%9E%D7%96%D7%95%D7%AA%D7%A8%D7%A4%D7%99%D7%94%20%D7%95%D7%9C%D7%AA%D7%90%D7%9D%20%D7%AA%D7%95%D7%A8" target="_blank" rel="noopener" style="color:#8B6244">לתיאום והתאמה בוואטסאפ<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a>
 </article>
 
 <article class="card" style="background:#FFFFFF;border:1px solid #EADFD3;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px">
@@ -228,6 +251,8 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 </div>
 <h3 style="margin:6px 0 0;font-family:'Bellefair',serif;font-weight:400;font-size:28px">אלקטרופורציה</h3>
 <p style="margin:0;font-size:16.5px;line-height:1.75;color:#6B5B50">מזותרפיה ללא מחטים: פולסים חשמליים עדינים פותחים מעברים זמניים בעור, והחומרים הפעילים חודרים לעומק, בלי כאב.</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">ללא מחטים</span><span class="chip">ללא כאב</span><span class="chip">לחות</span></div>
+<a class="tlink" href="https://wa.me/972546544674?text=%D7%94%D7%99%D7%99%20%D7%92%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%20%D7%90%D7%9C%D7%A7%D7%98%D7%A8%D7%95%D7%A4%D7%95%D7%A8%D7%A6%D7%99%D7%94%20%D7%95%D7%9C%D7%AA%D7%90%D7%9D%20%D7%AA%D7%95%D7%A8" target="_blank" rel="noopener" style="color:#8B6244">לתיאום והתאמה בוואטסאפ<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a>
 </article>
 
 <article class="card" style="background:#FFFFFF;border:1px solid #EADFD3;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px">
@@ -237,6 +262,8 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 </div>
 <h3 style="margin:6px 0 0;font-family:'Bellefair',serif;font-weight:400;font-size:28px">פוטותרפיה</h3>
 <p style="margin:0;font-size:16.5px;line-height:1.75;color:#6B5B50">טיפול באור באורכי גל שונים: אור כחול מסייע בהפחתת חיידקי האקנה, ואור אדום מרגיע את העור ומעודד התחדשות.</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">אקנה</span><span class="chip">הרגעה</span><span class="chip">התחדשות</span></div>
+<a class="tlink" href="https://wa.me/972546544674?text=%D7%94%D7%99%D7%99%20%D7%92%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%20%D7%A4%D7%95%D7%98%D7%95%D7%AA%D7%A8%D7%A4%D7%99%D7%94%20%D7%95%D7%9C%D7%AA%D7%90%D7%9D%20%D7%AA%D7%95%D7%A8" target="_blank" rel="noopener" style="color:#8B6244">לתיאום והתאמה בוואטסאפ<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a>
 </article>
 
 <article class="card" style="background:#FFFFFF;border:1px solid #EADFD3;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px">
@@ -246,6 +273,8 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 </div>
 <h3 style="margin:6px 0 0;font-family:'Bellefair',serif;font-weight:400;font-size:28px">טיפולי פנים מתקדמים</h3>
 <p style="margin:0;font-size:16.5px;line-height:1.75;color:#6B5B50">טיפולי פנים מקצועיים, מותאמים למצב העור ביום הטיפול: ניקוי עמוק, מסכות, איזון, הזנה ולחות. הבסיס לכל עור בריא.</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">כל סוגי העור</span><span class="chip">ניקוי עמוק</span><span class="chip">הזנה</span></div>
+<a class="tlink" href="https://wa.me/972546544674?text=%D7%94%D7%99%D7%99%20%D7%92%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%D7%99%20%D7%A4%D7%A0%D7%99%D7%9D%20%D7%9E%D7%AA%D7%A7%D7%93%D7%9E%D7%99%D7%9D%20%D7%95%D7%9C%D7%AA%D7%90%D7%9D%20%D7%AA%D7%95%D7%A8" target="_blank" rel="noopener" style="color:#8B6244">לתיאום והתאמה בוואטסאפ<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a>
 </article>
 
 </div>
@@ -399,12 +428,77 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 מחירים בוואטסאפ
 </a>
 </div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:10px;padding-top:18px;border-top:1px solid #EADFD3"><span style="font-size:14px;color:#6B5B50">המותגים שאני עובדת איתם</span><span dir="ltr" style="font-family:'Jost',sans-serif;font-weight:400;font-size:14px;letter-spacing:3px;text-transform:uppercase;color:#2B211B">Hava Zingboim</span><span dir="ltr" style="font-family:'Jost',sans-serif;font-weight:400;font-size:14px;letter-spacing:3px;text-transform:uppercase;color:#2B211B">KB Pure</span><span dir="ltr" style="font-family:'Jost',sans-serif;font-weight:400;font-size:14px;letter-spacing:3px;text-transform:uppercase;color:#2B211B">Biopeptix</span></div>
 </div>
 <div style="flex:0 1 440px;min-width:0;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
-<div class="zoom" style="aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:#FFFFFF"><img src="images/p_remicronized.jpg" alt="Remicronized Face Serum של Hava Zingboim" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div class="zoom" style="position:relative;aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:#FFFFFF"><span style="position:absolute;z-index:1;top:10px;right:10px;padding:5px 10px;border-radius:999px;background:#2B211B;color:#F8F4EF;font-size:12px;font-weight:700">מוצר החודש</span><img src="images/p_remicronized.jpg" alt="Remicronized Face Serum של Hava Zingboim" style="width:100%;height:100%;object-fit:cover;display:block"></div>
 <div class="zoom" style="aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:#FFFFFF;margin-top:28px"><img src="images/p_clarifying.jpg" alt="Clarifying Mask של Hava Zingboim" style="width:100%;height:100%;object-fit:cover;display:block"></div>
 <div class="zoom" style="aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:#FFFFFF"><img src="images/p_pupo.jpg" alt="Pupo Powder SPF 50 של KB Pure" style="width:100%;height:100%;object-fit:cover;display:block"></div>
 </div>
+</div>
+</section>
+
+<section id="tips" style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px) clamp(72px,9vw,120px);display:flex;flex-direction:column;gap:44px">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px">
+<div style="display:flex;flex-direction:column;gap:14px;max-width:640px">
+<p style="margin:0;font-size:15px;font-weight:600;letter-spacing:.5px;color:#8B6244">במיוחד בשבילך</p>
+<h2 style="margin:0;font-family:'Bellefair',serif;font-weight:400;font-size:clamp(38px,4.4vw,58px);line-height:1.1">טיפים ושימור תוצאות</h2>
+</div>
+<a class="btn" href="https://wa.me/972546544674?text=%D7%94%D7%99%D7%99%20%D7%92%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%A0%D7%95%D7%AA%20%D7%A9%D7%92%D7%A8%D7%AA%20%D7%98%D7%99%D7%A4%D7%95%D7%97%20%D7%90%D7%99%D7%A9%D7%99%D7%AA" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:1px solid #2B211B;color:#2B211B;text-decoration:none;font-weight:600;font-size:17px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg>לבניית שגרה אישית</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start">
+<article class="card" style="background:#FFFFFF;border:1px solid #EADFD3;border-radius:24px;overflow:hidden;display:flex;flex-direction:column">
+<div class="zoom" style="aspect-ratio:16/10;overflow:hidden;background:#EFE6DC"><img src="images/serum.jpg" alt="מטופלת עם סרום על הפנים בקליניקה" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div style="padding:26px 28px 28px;display:flex;flex-direction:column;gap:12px;flex:1">
+<span style="align-self:flex-start" class="chip">אחרי טיפול</span>
+<h3 style="margin:0;font-family:'Bellefair',serif;font-weight:400;font-size:27px;line-height:1.2">שומרות על התוצאה</h3>
+<p style="margin:0;font-size:16.5px;line-height:1.7;color:#6B5B50">בימים הראשונים העור רגיש ועדיין מתחדש. כמה הרגלים פשוטים עוזרים לתוצאה להחזיק.</p>
+<details class="tip" style="margin-top:auto;border-top:1px solid #EADFD3;padding-top:12px">
+<summary style="display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:15.5px;color:#8B6244"><span><span class="more">לקרוא עוד</span><span class="less">סגירה</span></span><svg class="plus" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></summary>
+<ul style="margin:12px 0 0;padding:0 18px 0 0;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.65;color:#3F3129">
+<li style="padding-right:4px">מסנן קרינה כל בוקר, גם ביום מעונן וגם בבית ליד חלון.</li>
+<li style="padding-right:4px">ביממה הראשונה: בלי סאונה, מקלחת רותחת או אימון מאומץ.</li>
+<li style="padding-right:4px">קילוף קל הוא חלק מההתחדשות. לא מקלפות ולא מגרדות.</li>
+<li style="padding-right:4px">חומצות ורטינול מחכים עד שאגיד שאפשר לחזור אליהם.</li>
+<li style="padding-right:4px">ההנחיות המדויקות משתנות לפי הטיפול, ותקבלי אותן ממני אחרי כל טיפול.</li>
+</ul>
+</details>
+</div>
+</article>
+<article class="card" style="background:#FFFFFF;border:1px solid #EADFD3;border-radius:24px;overflow:hidden;display:flex;flex-direction:column">
+<div class="zoom" style="aspect-ratio:16/10;overflow:hidden;background:#EFE6DC"><img src="images/p_pupo.jpg" alt="Pupo Powder SPF 50 של KB Pure" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div style="padding:26px 28px 28px;display:flex;flex-direction:column;gap:12px;flex:1">
+<span style="align-self:flex-start" class="chip">הגנה</span>
+<h3 style="margin:0;font-family:'Bellefair',serif;font-weight:400;font-size:27px;line-height:1.2">מסנן קרינה, כל יום</h3>
+<p style="margin:0;font-size:16.5px;line-height:1.7;color:#6B5B50">השמש היא גורם מרכזי לכתמים, לגוון לא אחיד ולהזדקנות מוקדמת של העור.</p>
+<details class="tip" style="margin-top:auto;border-top:1px solid #EADFD3;padding-top:12px">
+<summary style="display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:15.5px;color:#8B6244"><span><span class="more">לקרוא עוד</span><span class="less">סגירה</span></span><svg class="plus" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></summary>
+<ul style="margin:12px 0 0;padding:0 18px 0 0;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.65;color:#3F3129">
+<li style="padding-right:4px">SPF 30 ומעלה בכל יום, כשלב האחרון בשגרת הבוקר.</li>
+<li style="padding-right:4px">כשנמצאות בחוץ, מחדשות כל שעתיים.</li>
+<li style="padding-right:4px">אבקת הגנה, כמו Pupo Powder SPF 50, נוחה לחידוש גם מעל איפור.</li>
+<li style="padding-right:4px">אחרי טיפולי הבהרה ו־RF ההגנה חשובה עוד יותר.</li>
+</ul>
+</details>
+</div>
+</article>
+<article class="card" style="background:#FFFFFF;border:1px solid #EADFD3;border-radius:24px;overflow:hidden;display:flex;flex-direction:column">
+<div class="zoom" style="aspect-ratio:16/10;overflow:hidden;background:#EFE6DC"><img src="images/shelves.jpg" alt="מדפי מוצרי טיפוח בקליניקה" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div style="padding:26px 28px 28px;display:flex;flex-direction:column;gap:12px;flex:1">
+<span style="align-self:flex-start" class="chip">שגרה ביתית</span>
+<h3 style="margin:0;font-family:'Bellefair',serif;font-weight:400;font-size:27px;line-height:1.2">שגרה ביתית נכונה</h3>
+<p style="margin:0;font-size:16.5px;line-height:1.7;color:#6B5B50">מה שנבנה בקליניקה נשמר בבית. לא צריך עשרה מוצרים, צריך את הנכונים.</p>
+<details class="tip" style="margin-top:auto;border-top:1px solid #EADFD3;padding-top:12px">
+<summary style="display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:15.5px;color:#8B6244"><span><span class="more">לקרוא עוד</span><span class="less">סגירה</span></span><svg class="plus" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></summary>
+<ul style="margin:12px 0 0;padding:0 18px 0 0;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.65;color:#3F3129">
+<li style="padding-right:4px">בוקר: ניקוי עדין, סרום מותאם, קרם ומסנן קרינה.</li>
+<li style="padding-right:4px">ערב: הסרת איפור וניקוי יסודי, ואז התכשיר הפעיל שהתאמנו לך.</li>
+<li style="padding-right:4px">עדיפים שלושה תכשירים נכונים על עשרה מקריים.</li>
+<li style="padding-right:4px">העור השתנה עם העונה או בתקופה לחוצה? שולחות לי הודעה ומעדכנות את השגרה.</li>
+</ul>
+</details>
+</div>
+</article>
 </div>
 </section>
 
@@ -658,6 +752,27 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 </a>
 <p style="margin:0;font-size:14px;color:#6B5B50;text-align:center">הפרטים נשלחים רק אליי, ישירות בוואטסאפ.</p>
 </form>
+</div>
+</section>
+
+<section aria-label="למה אצלי" style="background:#EFE6DC;border-top:1px solid #E4D6C7">
+<div style="max-width:1200px;margin:0 auto;padding:32px clamp(20px,5vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 28px">
+<div style="display:flex;align-items:center;gap:14px;padding:6px 0">
+<span style="flex:none;width:48px;height:48px;border-radius:50%;background:#FFFFFF;border:1px solid #E4D6C7;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8B6244" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg></span>
+<span style="display:flex;flex-direction:column;gap:2px;line-height:1.3"><span style="font-weight:700;font-size:16.5px">מענה אישי בוואטסאפ</span><span style="font-size:14.5px;color:#6B5B50">ישירות ממני, בלי מוקד</span></span>
+</div>
+<div style="display:flex;align-items:center;gap:14px;padding:6px 0">
+<span style="flex:none;width:48px;height:48px;border-radius:50%;background:#FFFFFF;border:1px solid #E4D6C7;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8B6244" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path></svg></span>
+<span style="display:flex;flex-direction:column;gap:2px;line-height:1.3"><span style="font-weight:700;font-size:16.5px">אבחון והתאמה אישית</span><span style="font-size:14.5px;color:#6B5B50">טיפול ושגרה לפי העור שלך</span></span>
+</div>
+<div style="display:flex;align-items:center;gap:14px;padding:6px 0">
+<span style="flex:none;width:48px;height:48px;border-radius:50%;background:#FFFFFF;border:1px solid #E4D6C7;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8B6244" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"></circle><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"></path></svg></span>
+<span style="display:flex;flex-direction:column;gap:2px;line-height:1.3"><span style="font-weight:700;font-size:16.5px">מוסמכת P.M.E</span><span style="font-size:14.5px;color:#6B5B50">מבית Hava Zingboim</span></span>
+</div>
+<div style="display:flex;align-items:center;gap:14px;padding:6px 0">
+<span style="flex:none;width:48px;height:48px;border-radius:50%;background:#FFFFFF;border:1px solid #E4D6C7;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8B6244" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"></path><path d="M14 10h4l3 3v3h-7"></path><circle cx="7" cy="17.5" r="1.7"></circle><circle cx="17" cy="17.5" r="1.7"></circle></svg></span>
+<span style="display:flex;flex-direction:column;gap:2px;line-height:1.3"><span style="font-weight:700;font-size:16.5px">משלוח חינם מעל ₪300</span><span style="font-size:14.5px;color:#6B5B50">למרכז ולצפון</span></span>
+</div>
 </div>
 </section>
 
